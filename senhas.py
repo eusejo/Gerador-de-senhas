@@ -2,6 +2,7 @@ import string
 from random import choice
 from time import sleep
 from progress.bar import Bar
+import os
 
 print('### LastPass versão Lite ###\n')
 
@@ -18,9 +19,15 @@ def gerador():
     return senha
 
 # salva em um documento de texto
-def salvar():
+def salvar(folder='sehnas'):
+    
+    if not os.path.exists(folder):
+        os.mkdir(folder)        
+    
+    password_folder = os.path.join(folder,'senhas.txt')
+    
     try:
-        with open('senhas.txt','a') as senhas:
+        with open(password_folder,'a') as senhas:
             senhas.write(f'{senha}\n')
             # Gera a barra de carregamento L35 também
             with Bar('processando ') as bar:
